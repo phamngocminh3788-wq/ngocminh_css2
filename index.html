@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Ngọc Minh</title>
+    <style>
+        /* CSS RESET & GENERAL STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f6f9;
+            padding-bottom: 60px;
+        }
+
+        /* 1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (NAVIGATION TABS) */
+        .nav-tabs {
+            position: sticky;
+            top: 0;
+            display: table;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-tab {
+            display: table-cell;
+            text-align: center;
+            padding: 15px 10px;
+            color: #555;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        /* MÀU SẮC RIÊNG BIỆT CHO TỪNG NÚT KHI HOVER HOẶC ĐƯỢC KÍCH HOẠT (ACTIVE) */
+        #tab-info:hover, #tab-info.active {
+            color: #0056d2;
+            border-bottom-color: #0056d2;
+            background-color: rgba(0, 86, 210, 0.05);
+        }
+
+        #tab-hobbies:hover, #tab-hobbies.active {
+            color: #e67e22;
+            border-bottom-color: #e67e22;
+            background-color: rgba(230, 126, 34, 0.05);
+        }
+
+        #tab-contact:hover, #tab-contact.active {
+            color: #2ecc71;
+            border-bottom-color: #2ecc71;
+            background-color: rgba(46, 204, 113, 0.05);
+        }
+
+        /* KHUNG CHỨA TRUNG TÂM */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* TIÊU ĐỀ KHÁI QUÁT CHUNG */
+        .intro-header {
+            background: linear-gradient(135deg, #0056d2, #003d99);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 86, 210, 0.2);
+            text-align: center;
+        }
+
+        .intro-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .intro-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .coursera-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* 2. CẤU TRÚC ẨN HIỆN CÁC TRANG (PAGE SECTIONS) */
+        .page-section {
+            display: none; /* Mặc định ẩn tất cả các trang */
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease; /* Hiệu ứng hiện trang */
+        }
+
+        .page-section.active {
+            display: block; /* Chỉ trang nào có class active mới hiển thị */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MÀU ĐẶC TRƯNG CHO TIÊU ĐỀ H2 TỪNG PHÂN ĐOẠN NỘI DUNG */
+        #info-section h2 {
+            color: #0056d2;
+            border-left: 4px solid #0056d2;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        #hobbies-section h2 {
+            color: #e67e22;
+            border-left: 4px solid #e67e22;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        #contact-section h2 {
+            color: #2ecc71;
+            border-left: 4px solid #2ecc71;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        /* KHỐI HIỂN THỊ CÔNG NGHỆ (NỘI DUNG PHÁT TRIỂN THÊM) */
+        .tech-tags {
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #eef2f7;
+            color: #333;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            border: 1px solid #dcdcdc;
+        }
+
+        /* DANH SÁCH HÌNH ẢNH THỂ THAO */
+        .sports-grid {
+            display: block;
+            margin-top: 20px;
+        }
+
+        .sport-item {
+            display: block;
+            background-color: #fdfefe;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .sport-img {
+            width: 100%;
+            max-width: 320px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .sport-item p {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: #555;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* KHUNG HIỂN THỊ LIÊN HỆ GỌN GÀNG */
+        .contact-method {
+            background-color: #f8fafc;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #2ecc71;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin: 12px 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        a {
+            color: #0056d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-tabs">
+        <a class="nav-tab active" id="tab-info" onclick="switchPage('info')">Thông Tin Cá Nhân</a>
+        <a class="nav-tab" id="tab-hobbies" onclick="switchPage('hobbies')">Sở Thích</a>
+        <a class="nav-tab" id="tab-contact" onclick="switchPage('contact')">Liên Hệ</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="intro-header">
+            <h1>Xin chào, mình là Ngọc Minh</h1>
+            <p>Sinh năm 2007 • Đang sống tại TP. Hồ Chí Minh</p>
+            <div class="coursera-badge">Bài tập thực hành thiết kế Web trên Coursera</div>
+        </div>
+
+        <section id="info-section" class="page-section active">
+            <h2>Thông tin cá nhân & Học vấn</h2>
+            <p>Mình hiện là sinh viên năm nhất chuyên ngành <strong>Kỹ thuật Máy tính và Kiến trúc (Computer Engineering and Architecture - CEA)</strong> tại trường Đại học FPT TP.HCM.</p>
+            <p>Với định hướng đi sâu vào phần cứng và phần mềm hệ thống, mình đam mê lập trình cấp thấp, tìm hiểu cấu trúc vi xử lý và tối ưu giải thuật bằng các ngôn ngữ chuyên sâu.</p>
+            
+            <p style="margin-top: 20px; font-weight: 600;">Lĩnh vực & Công cụ đang nghiên cứu:</p>
+            <div class="tech-tags">
+                <span class="tag">C / C++</span>
+                <span class="tag">Assembly (MASM32)</span>
+                <span class="tag">Toán rời rạc</span>
+                <span class="tag">Cấu trúc dữ liệu & Giải thuật</span>
+                <span class="tag">Overleaf (LaTeX)</span>
+            </div>
+
+            <p>Trong quá trình học tập, mình tích cực làm việc nhóm thông qua các đồ án Warehouse Management System nhỏ để áp dụng lý thuyết toán logic, bitwise vào thực tế lập trình máy tính.</p>
+        </section>
+
+        <section id="hobbies-section" class="page-section">
+            <h2>Sở thích cá nhân</h2>
+            <p>Bên cạnh việc lập trình và nghiên cứu công nghệ, các hoạt động ngoại khóa giúp mình giải tỏa căng thẳng và duy trì năng lượng tích cực:</p>
+            
+            <ul>
+                <li><strong>Khám phá ẩm thực:</strong> Trải nghiệm ẩm thực phong phú tại TP.HCM cùng bạn bè vào dịp cuối tuần.</li>
+                <li><strong>Giải trí & Gaming:</strong> Thử thách tư duy logic chiến thuật thông qua các trò chơi điện tử thịnh hành.</li>
+                <li><strong>Hoạt động thể thao:</strong> Rèn luyện phản xạ nhanh nhẹn và nâng cao sức bền thể chất.</li>
+            </ul>
+
+            <div class="sports-grid">
+                <div class="sport-item">
+                    <img class="sport-img" src="https://n7media.coolmate.me/image/March2025/bong-da-la-mon-the-thao-dong-doi_82.jpg" alt="Bóng đá">
+                    <p>Bóng đá (Rèn luyện thể lực & Tinh thần đồng đội)</p>
+                </div>
+                <div class="sport-item">
+                    <img class="sport-img" src="https://thethaothienlong.vn/wp-content/uploads/2022/08/cac-loai-bong-ban-1.jpg" alt="Bóng bàn">
+                    <p>Bóng bàn (Rèn luyện phản xạ nhanh nhạy)</p>
+                </div>
+                <div class="sport-item">
+                    <img class="sport-img" src="https://static.foxnews.com/foxnews.com/content/uploads/2024/07/pickleball-paddle-court.jpg" alt="Pickleball">
+                    <p>Pickleball (Môn thể thao năng động mới năng nổ)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section" class="page-section">
+            <h2>Thông tin liên lạc</h2>
+            <p>Nếu bạn có bất kỳ câu hỏi nào về các bài tập lập trình cấp thấp hoặc muốn kết nối trao đổi học tập trên Coursera, hãy kết nối với mình nhé:</p>
+            
+            <div class="contact-method">
+                <strong>Số điện thoại:</strong> 0901234567
+            </div>
+            <div class="contact-method">
+                <strong>Email:</strong> abcxyz@gmail.com
+            </div>
+            <div class="contact-method">
+                <strong>Facebook:</strong> <a href="https://www.facebook.com/pham.minh.243906" target="_blank" rel="noopener noreferrer">Phạm Minh</a>
+            </div>
+
+            <h2 style="margin-top: 30px;">Bạn có câu hỏi nào dành cho mình không?</h2>
+            <form onsubmit="alert('Cảm ơn bạn đã gửi câu hỏi thành công!'); return false;">
+                <textarea placeholder="Nhập câu hỏi hoặc lời nhắn của bạn vào đây..." required></textarea>
+                <br>
+                <button type="submit">Gửi thông điệp</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        function switchPage(pageId) {
+            // Bước A: Tìm và ẩn tất cả các trang nội dung (.page-section)
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Bước B: Bỏ tô màu sáng của tất cả các nút tab đang chọn (.nav-tab)
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Bước C: Hiển thị đúng trang vừa bấm và thêm class 'active' cho nút tương ứng
+            document.getElementById(pageId + '-section').classList.add('active');
+            document.getElementById('tab-' + pageId).classList.add('active');
+            
+            // Tự động cuộn trang mượt mà lên vị trí phía trên
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
